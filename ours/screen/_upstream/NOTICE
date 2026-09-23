@@ -1,0 +1,37 @@
+VLM4TS
+Copyright (c) 2025 Zelin He, Sarah Alnegheimish, Matthew Reimherr
+(https://github.com/ZLHe0/VLM4TS)
+
+This directory contains the stage-1 (ViT4TS) code of the VLM4TS project, copied from
+https://github.com/ZLHe0/VLM4TS at commit 8ab8c16414eb2c1a861dfc3e76f458180035a879.
+
+Modified files (each change is marked in place with a "MODIFIED BY" / "ADDED BY" comment):
+
+    clip_vision.py    package-relative import; the CLIP checkpoint path is a constructor argument
+    model_utils.py    the memory-bank median is computed once per bank instead of once per image
+    preprocess.py     the headless Agg backend is selected before pyplot is imported
+    vit4ts.py         the above, plus predict_scores_values() which takes a plain value array
+
+The upstream README states that the project is released under the MIT License:
+
+    MIT License
+
+    Copyright (c) 2025 Zelin He, Sarah Alnegheimish, Matthew Reimherr
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.

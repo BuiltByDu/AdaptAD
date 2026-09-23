@@ -1,0 +1,22 @@
+TSB-AD
+Copyright (c) The Datum Org and the TSB-AD authors (https://github.com/TheDatumOrg/TSB-AD).
+
+This directory contains software from the TSB-AD project, licensed under the Apache License,
+Version 2.0 (see LICENSE in this directory). It was copied from the published distribution
+
+    TSB_AD-1.2-py3-none-any.whl
+    sha256 76a0667fd7c811eddf4ad00914ec84fe68c7de9af703e5d2c3c9e78fdf49791b
+    https://pypi.org/project/TSB-AD/1.2/
+
+Modified files (each carries a notice header describing the change):
+
+    evaluation/affiliation/_integral_interval.py
+    utils/slidingWindows.py
+
+Added from TSB-AD git HEAD (commit 6beac72), not part of the 1.2 wheel:
+
+    head/pred_metrics.py
+
+The files under evaluation/affiliation/ originate from
+https://github.com/ahstat/affiliation-metrics-py (Huet, Navarro and Rossi, KDD 2022),
+MIT License, "Copyright (c) 2022 Alexis Huet and others"; see evaluation/affiliation/LICENSE.

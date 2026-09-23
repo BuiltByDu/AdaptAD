@@ -1,0 +1,19 @@
+# Python 3.11 / 3.12. pandas stays < 3: the vendored TSB-AD metric code relies on pandas 2.x behaviour.
+numpy>=1.26
+pandas>=2.2,<3
+scipy>=1.13
+scikit-learn>=1.5
+statsmodels>=0.14
+matplotlib>=3.9
+pillow>=10.4
+threadpoolctl>=3.5
+torch>=2.5
+torchvision>=0.20
+open-clip-torch>=3.3
+openai>=1.50
+# baselines (baseline/): python-dotenv for the vendored VLM4TS stage 2, fastdtw / tqdm for the upstream repositories
+python-dotenv>=1.0
+fastdtw>=0.3.4
+tqdm>=4.66
+# TimesFM baseline only: timesfm==1.3.0 (wheels for Python < 3.12), checkpoint google/timesfm-1.0-200m-pytorch
+# timesfm==1.3.0
