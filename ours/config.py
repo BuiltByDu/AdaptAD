@@ -21,6 +21,7 @@ class AdaptADConfig:
     model: str  # model name sent to the OpenAI-compatible endpoint
     screener: bool = True  # False: no TSAD screener input (zero initial score, no candidates)
     tools: tuple[str, ...] = INSPECTION_TOOLS  # inspection tools available to the agent
+    workflow: str = "reactive"  # "reactive" | "fixed" (ablation)
     budget: int = 12  # inspection calls of the candidate phase
     scan_budget: int = 2  # extra inspection calls of the scan phase (0 = no scan phase)
     scan_top: int = 3  # at most this many runner-up regions
@@ -28,6 +29,8 @@ class AdaptADConfig:
     alpha: float = 0.01  # candidate rule: smoothed score above mean + z(1 - alpha) * std
     max_candidates: int = 8
     threshold_phase: bool = True  # the model also sets a threshold on the final score -> interval output
+    # decoding: max_tokens and the reasoning switch are the only request fields set; temperature and top_p are
+    # left at the provider defaults
     max_tokens: int = 8192
     extra_body: dict | None = None  # provider-specific request fields (e.g. the reasoning switch)
     stream: bool = True

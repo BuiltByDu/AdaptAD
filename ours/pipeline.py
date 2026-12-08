@@ -14,6 +14,7 @@ import numpy as np
 
 from eval.window import eval_window
 
+from .agent.fixed import run_fixed
 from .agent.fuse import fuse
 from .agent.loop import choose_threshold, run_agent
 from .agent.tools import Toolbox
@@ -62,7 +63,8 @@ def detect(values: np.ndarray, client, cfg: AdaptADConfig, workdir: Path, *, scr
         if rec["status"] != "ok":
             rec = None
     if rec is None:
-        rec = run_agent(client, tb, cfg, peak_ranks=scr.ranks, transcript_path=transcript)
+        run = run_fixed if cfg.workflow == "fixed" else run_agent
+        rec = run(client, tb, cfg, peak_ranks=scr.ranks, transcript_path=transcript)
     final = fuse(scr.score, rec["proposals"], scr.candidates)
 
     intervals = None

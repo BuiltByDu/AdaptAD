@@ -1,12 +1,13 @@
-"""Ablation: the main configuration with one module removed.
+"""Ablation: the main configuration with one module removed, or with the reactive loop replaced.
 
     no_renderer   no visual channel: no overview, no `render`, no score plot in the threshold phase
     no_reader     no `read_values`
     no_retriever  no `find_similar_segments`
     no_tsad       no traditional TSAD screener: no candidates and a zero initial score, so the agent searches the
                   series itself and its proposals are the detection (no scan phase: it needs screener hints)
+    fixed         fixed workflow
 
-    python -m experiments.ablation.run                         # all four variants
+    python -m experiments.ablation.run                         # all five variants
     python -m experiments.ablation.run --variant no_reader
     python -m experiments.ablation.tables
 
@@ -33,6 +34,7 @@ VARIANTS = {
     "no_reader": _without("read_values"),
     "no_retriever": _without("find_similar_segments"),
     "no_tsad": replace(FULL, screener=False),
+    "fixed": replace(FULL, workflow="fixed"),
 }
 
 

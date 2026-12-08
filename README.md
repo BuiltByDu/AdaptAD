@@ -53,6 +53,7 @@ training. It has three modules:
 | w/o reader | .455 | .707 | 108.4 | 21.9 |
 | w/o retrieval | <ins>.463</ins> | .715 | 73.4 | 23.5 |
 | w/o traditional TSAD | .451 | <ins>.728</ins> | 298.2 | 20.4 |
+| w/ fixed workflow | .442 | .693 | 66.2 | 11.0 |
 
 **Different VLMs.** Tool calls and tokens are per series.
 
@@ -117,7 +118,7 @@ with `python -m experiments.main.tables`, and likewise for `ablation` and `model
 ```
 ours/          the method: screener, tools, prompts, agent loop, score fusion (pipeline.py is the entry point)
 eval/          TSB-AD metrics (vendored TSB-AD 1.2 code), VLM4TS contextual F1, the VUS window / period estimate
-experiments/   main/, ablation/, models/: one runner and one table builder per experiment
+experiments/   main/, ablation/, models/, stability/: one runner and one table builder per experiment
 baseline/      TSB-AD detectors (published values + local rerun), LLM-TSAD, LLMAD, VisualTimeAnomaly, VLM4TS
 src_figure/    critical-difference diagram
 utils/         data loading, output paths, model endpoints, table writing
@@ -152,6 +153,7 @@ To keep the weights elsewhere, set `CLIP_CHECKPOINT`.
 scripts/main.sh         # AdaptAD on the 147 files, main tables and the CD diagram
 scripts/ablation.sh     # ablation
 scripts/models.sh       # other VLMs
+scripts/stability.sh    # repeated runs: variance and decision consistency
 scripts/baselines.sh    # baselines (clone the upstream repositories first, see baseline/common.py)
 ```
 
